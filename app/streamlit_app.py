@@ -89,7 +89,7 @@ st.caption('Replaying %s (%s, %s). Their bill is Rs %s/month; the customer says 
 c=st.columns(5)
 yl=('%.2f kWh/kWp/day'%f.pv_yield) if pd.notna(f.pv_yield) else 'No panels'
 c[0].markdown(card('Household',d,'%s, %s'%(r.sku,r.area)),unsafe_allow_html=True)
-c[1].markdown(card('Monthly bill','Rs '+format(info['base_bill_month'],',.0f'),'incl. fixed charge Rs 300','e'),unsafe_allow_html=True)
+c[1].markdown(card('Monthly bill','Rs '+format(info['base_bill_month'],',.0f'),('incl. fixed charge Rs 300' if not (rb:=25*min((float(r.pv_capacity_wp) if pd.notna(r.pv_capacity_wp) else 0)/1000,2)) else 'fixed charge Rs %d (Rs 300 less solar rebate Rs %d)'%(300-rb,rb)),'e'),unsafe_allow_html=True)
 c[2].markdown(card('Outages','%.0f h / year'%info['outage_h'],'grid voltage below 150 V','m'),unsafe_allow_html=True)
 c[3].markdown(card('Solar yield',yl,'healthy is about 4.1','m' if pd.notna(f.pv_yield) else ''),unsafe_allow_html=True)
 c[4].markdown(card('Battery','%.2f kWh usable'%b0 if b0 else 'None','%s, %.0f V'%(r.battery_chemistry,r.system_voltage_v),'e'),unsafe_allow_html=True)
@@ -148,7 +148,7 @@ bars=base.mark_bar().encode(x=alt.X('Rs:Q',title='Rupees'),color=alt.Color('Meas
 txt=base.mark_text(align='left',dx=3,fontSize=11).encode(x='Rs:Q',text=alt.Text('Rs:Q',format=',.0f'))
 st.altair_chart((bars+txt).properties(height=50*len(R)),use_container_width=True)
 st.subheader('Backup time for the must-keep list')
-p90=P90.get(area,60)/60; need=crit/1000*p90/INV_EFF; bk=[]
+p90=P90.get(r.area,60)/60; need=crit/1000*p90/INV_EFF; bk=[]
 if crit==0: st.write('Tick at least one appliance in the sidebar.')
 elif b0==0: st.write('This system has no battery: nothing stays on in a power cut.')
 else:
@@ -157,7 +157,7 @@ else:
     hrs=b0*INV_EFF/(crit/1000); t+='<tr class="rc"><td>All together</td><td>%d</td><td>%.1f h</td></tr></table>'%(crit,hrs)
     st.markdown(t,unsafe_allow_html=True)
     ok=hrs>=p90
-    st.markdown('A bad outage in %s (90th percentile, %s) lasts %d min: <b style="color:%s">%s</b>. ESTIMATE using %d%% inverter efficiency and typical appliance watts (ASSUMPTION).'%(area,tag('m'),p90*60,'#15803D' if ok else '#B91C1C','covered' if ok else 'NOT covered',INV_EFF*100),unsafe_allow_html=True)
+    st.markdown('A bad outage in %s (90th percentile, %s) lasts %d min: <b style="color:%s">%s</b>. ESTIMATE using %d%% inverter efficiency and typical appliance watts (ASSUMPTION).'%(r.area,tag('m'),p90*60,'#15803D' if ok else '#B91C1C','covered' if ok else 'NOT covered',INV_EFF*100),unsafe_allow_html=True)
     if crit>r.rated_w: st.warning('The list (%d W) is above the inverter rating (%d W): it will trip.'%(crit,r.rated_w))
     if not ok:
         bt_=cat[(cat.category=='battery')&(cat.system_voltage_v==r.system_voltage_v)&(cat.usable_kwh>=need)].sort_values('price_inr')
@@ -180,7 +180,7 @@ def make_pdf():
        Paragraph('Recommendation: %s'%rec,ss['Heading2']),P(why),
        P('You pay Rs %s. You save %s per month. Payback: %s. Budget: %s.'%(format(row.net_cost,',.0f'),('Rs '+format(row.saving_m,',.0f')) if row.saving_m>0.5 else 'nothing on the bill',pb(row.payback_m,row.saving_m),bt)),Spacer(1,6),
        Paragraph('Measured from the device',ss['Heading3']),
-       P('Outage hours a year %.0f. Peak load %s W on a %s W inverter. Battery SOH %s, cell imbalance %s mV, solar yield %s kWh/kWp/day.'%(info['outage_h'],format(f.peak_w,',.0f'),format(r.rated_w,',.0f'),('%.0f%%'%f.soh_now) if pd.notna(f.soh_now) else 'not reported',('%.0f'%f.imb_mv) if pd.notna(f.imb_mv) else 'not reported',('%.2f'%f.pv_yield) if pd.notna(f.pv_yield) else 'no panels')),
+       P('Lowest battery level reached in the year: %s (measured).'%(('%.0f%%'%f.soc_min) if pd.notna(f.soc_min) else 'not reported')),P('Outage hours a year %.0f. Peak load %s W on a %s W inverter. Battery SOH %s, cell imbalance %s mV, solar yield %s kWh/kWp/day.'%(info['outage_h'],format(f.peak_w,',.0f'),format(r.rated_w,',.0f'),('%.0f%%'%f.soh_now) if pd.notna(f.soh_now) else 'not reported',('%.0f'%f.imb_mv) if pd.notna(f.imb_mv) else 'not reported',('%.2f'%f.pv_yield) if pd.notna(f.pv_yield) else 'no panels')),
        Paragraph('Buy nothing versus upgrade, 5 years (estimate)',ss['Heading3']),
        P('Buy nothing: Rs %s in bills. Recommended: Rs %s (spend plus bills).'%(format(n5,',.0f'),format(u5,',.0f'))),Spacer(1,6),
        Paragraph('All options (estimates)',ss['Heading3']),
