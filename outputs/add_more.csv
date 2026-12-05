@@ -1,0 +1,26 @@
+device_id,area,pv_kwp,spare_kwp,yield_kwh_kwp_day,day_grid_kwh,battery_full_pct,save_rs_month,cost_rs,payback_months,lead
+SV-0043,Peenya Industrial Area,2.0,2.0,4.1,7.8,2,1358,84000,62.0,True
+SV-0030,Koramangala,2.5,1.5,4.04,6.82,4,1024,63000,62.0,True
+SV-0032,Kengeri,0.5,1.0,3.94,0.81,0,140,42000,299.0,False
+SV-0023,Kadugodi,1.0,0.5,4.06,0.65,0,113,21000,185.0,False
+SV-0034,BTM Layout,0.6,0.9,4.2,0.4,0,69,37800,549.0,False
+SV-0054,Whitefield,1.5,1.0,3.76,0.33,12,58,42000,726.0,False
+SV-0007,Marathahalli,1.5,1.0,3.77,0.31,15,55,42000,767.0,False
+SV-0012,Peenya Industrial Area,5.0,1.0,3.6,0.27,19,47,42000,886.0,False
+SV-0016,Jayanagar,0.4,0.2,4.09,0.27,0,47,8400,180.0,False
+SV-0014,Indiranagar,2.5,1.5,3.3,0.16,32,28,63000,2251.0,False
+SV-0008,Electronic City Phase 1,3.0,1.0,2.5,0.14,48,24,42000,1743.0,False
+SV-0024,Jayanagar,2.0,0.5,2.65,0.14,46,24,21000,860.0,False
+SV-0028,Whitefield,3.0,1.0,2.49,0.14,45,24,42000,1765.0,False
+SV-0035,BTM Layout,3.0,1.0,2.44,0.14,48,24,42000,1721.0,False
+SV-0037,Sarjapur Road,3.0,1.0,2.46,0.14,51,24,42000,1737.0,False
+SV-0053,Yelahanka,3.0,1.0,2.58,0.14,49,24,42000,1729.0,False
+SV-0002,Koramangala,3.0,1.0,0.01,7.84,100,0,42000,889424.0,False
+SV-0004,Sarjapur Road,4.0,0.0,1.83,0.14,79,0,0,,False
+SV-0013,Kadugodi,4.0,0.0,1.83,0.14,82,0,0,,False
+SV-0017,Marathahalli,1.5,0.0,2.54,0.15,65,0,0,,False
+SV-0018,Yelahanka,3.0,1.0,0.02,2.74,100,0,42000,1798747.0,False
+SV-0019,Whitefield,4.0,0.0,1.72,0.14,82,0,0,,False
+SV-0021,Electronic City Phase 1,3.0,1.0,0.04,3.83,100,0,42000,1797923.0,False
+SV-0038,Kengeri,1.5,0.0,2.54,0.15,66,0,0,,False
+SV-0044,Electronic City Phase 1,1.5,0.0,3.45,0.42,40,0,0,,False

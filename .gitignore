@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/clean/clean.parquet
+data/clean/clean_15min.parquet
+data/raw/telemetry/
+data/raw/*.parquet
